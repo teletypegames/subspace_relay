@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:pixelia="https://teletypegames.org/ns/pixelia">
+  <id>https://games.example/pixelia/art.atom</id>
+  <title>Pixelia</title>
+  <updated>2026-12-11T09:00:00Z</updated>
+  <entry>
+    <id>https://games.example/pixelia/art/42</id>
+    <title>Sunset</title>
+    <link rel="alternate" type="text/html" href="https://games.example/pixelia/art/42"/>
+    <link rel="alternate" type="application/vnd.ttg.pixelia+json" href="https://games.example/pixelia/art/42.json"/>
+    <published>2026-12-11T09:00:00Z</published>
+    <updated>2026-12-11T09:00:00Z</updated>
+    <author><name>zero</name></author>
+    <pixelia:width>40</pixelia:width>
+    <pixelia:height>25</pixelia:height>
+    <pixelia:face>petscii</pixelia:face>
+  </entry>
+</feed>

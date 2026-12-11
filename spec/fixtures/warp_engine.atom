@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:we="https://teletypegames.org/ns/warp-engine" xml:lang="en">
+  <id>https://games.example/feeds/releases.atom</id>
+  <title>Releases</title>
+  <updated>2026-12-10T18:04:00Z</updated>
+  <entry>
+    <id>https://games.example/catalog/impostor/1.2.0</id>
+    <title>Impostor 1.2.0</title>
+    <link rel="alternate" type="text/html" href="https://games.example/catalog/impostor"/>
+    <link rel="enclosure" type="image/png" href="https://games.example/cover.png"/>
+    <published>2026-12-10T18:04:00Z</published>
+    <updated>2026-12-10T18:04:00Z</updated>
+    <summary>Beta for C64.</summary>
+    <we:kind>release</we:kind>
+    <we:software>impostor</we:software>
+    <we:version>1.2.0</we:version>
+    <we:channel>beta</we:channel>
+    <we:platform>c64</we:platform>
+    <we:platform>tic80</we:platform>
+  </entry>
+</feed>

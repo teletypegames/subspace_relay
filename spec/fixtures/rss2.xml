@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Example blog</title>
+    <link>https://example.org/</link>
+    <language>en-us</language>
+    <atom:link href="https://example.org/feed" rel="self"/>
+    <item>
+      <title>Fish &amp; chips</title>
+      <link>https://example.org/fish</link>
+      <guid isPermaLink="false">post-1</guid>
+      <pubDate>Tue, 10 Dec 2026 10:00:00 +0000</pubDate>
+      <dc:creator>Ada</dc:creator>
+      <category>food</category>
+      <description><![CDATA[<p>Hot <b>and</b> crisp.</p><script>alert(1)</script>]]></description>
+      <enclosure url="https://example.org/fish.png" type="image/png" length="100"/>
+    </item>
+    <item>
+      <title>No date</title>
+      <link>https://example.org/nodate</link>
+    </item>
+  </channel>
+</rss>

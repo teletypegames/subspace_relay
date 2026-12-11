@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "subspace_relay"
+
+config = ARGV.fetch(0) { abort "usage: subspace-relay CONFIG.rb [SECONDS]" }
+relay = SubspaceRelay.configure { instance_eval(File.read(config), config) }
+every = Integer(ARGV.fetch(1, 60))
+stop = false
+%w[INT TERM].each { |signal| trap(signal) { stop = true } }
+warn "subspace-relay: #{relay.sources.size} sources, tick every #{every}s"
+relay.run(every: every, stop: -> { stop })
