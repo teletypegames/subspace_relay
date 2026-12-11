@@ -14,7 +14,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.2"
 
   spec.metadata["allowed_push_host"] = "https://git.teletypegames.org/api/packages/engines/rubygems"
-  spec.metadata["source_code_uri"]   = "https://git.teletypegames.org/engines/subspace-relay"
+  spec.metadata["source_code_uri"]   = "https://git.teletypegames.org/engines/subspace_relay"
   spec.metadata["documentation_uri"] = "https://wiki.teletypegames.org/rdoc/subspace_relay/latest/"
 
   spec.files       = Dir["lib/**/*", "bin/*", "README.md", "LICENSE"]

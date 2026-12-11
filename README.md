@@ -9,7 +9,7 @@ store, and lets a host page, a terminal or another relay read them back in
 order, newest first.
 
 - Source: the `libs/ruby/subspace_relay` folder of the teletypegames monorepo.
-  [engines/subspace-relay](https://git.teletypegames.org/engines/subspace-relay)
+  [engines/subspace_relay](https://git.teletypegames.org/engines/subspace_relay)
   is its read-only mirror; open changes in the monorepo.
 - Gem: the `engines` RubyGems registry of git.teletypegames.org.
 - API reference: https://wiki.teletypegames.org/rdoc/subspace_relay/latest/
