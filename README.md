@@ -4,9 +4,14 @@ A Ruby gem (`subspace_relay`, module `SubspaceRelay`) that weaves RSS and Atom
 feeds into one chronological content stream and serves it again as JSON,
 JSON Feed, RSS and Atom.
 
-**Status:** planning. No code yet; the work is tracked in the
-[SubspaceRelay project](https://pm.teletypegames.org/projects/subspace-relay)
-on Redmine.
+**Status:** planning, no code yet.
+
+**This repository is a read-only mirror.** The gem is developed in the
+[teletypegames](https://git.teletypegames.org/services/teletypegames) monorepo
+under `libs/ruby/subspace_relay`; CI splits that folder into this repository
+and publishes the gem to the forge registry on every `subspace_relay-vX.Y.Z`
+tag, the same way as [warp_engine](https://git.teletypegames.org/engines/warp_engine).
+Do not commit here: the next split overwrites it.
 
 ## Idea
 
