@@ -8,8 +8,11 @@ module SubspaceRelay
     class Feed < Source
       # The extensions every feed source uses unless told otherwise.
       DEFAULT_EXTENSIONS = [
-        Extensions::Media, Extensions::Youtube, Extensions::WarpEngine, Extensions::Pixelia
+        Extensions::Media, Extensions::Itunes, Extensions::Youtube, Extensions::WarpEngine, Extensions::Pixelia
       ].freeze
+
+      # The enclosure media types the item keeps, by media type prefix.
+      ENCLOSURE_TYPES = { "image/" => "image", "audio/" => "audio", "video/" => "video" }.freeze
 
       # The feed address, the kind its entries get when no extension sets
       # one, and the language, tags and extensions of the source.
@@ -68,13 +71,19 @@ module SubspaceRelay
           title: entry.title, summary: Text.summary(entry.summary || entry.content, SUMMARY_LIMIT),
           url: url, published_at: published, updated_at: entry.updated || published,
           authors: entry.authors, lang: entry.lang || document.lang || lang,
-          tags: (tags + entry.categories).uniq, media: enclosure_images(entry), license: nil, extra: {}
+          tags: (tags + entry.categories).uniq, media: enclosure_media(entry), license: nil, extra: {}
         }
       end
 
-      def enclosure_images(entry)
-        entry.links_for("enclosure").select { |l| l.type.to_s.start_with?("image/") }
-             .map { |l| { "type" => "image", "url" => l.href } }
+      def enclosure_media(entry)
+        entry.links_for("enclosure").filter_map do |link|
+          type = ENCLOSURE_TYPES.find { |prefix, _| link.type.to_s.start_with?(prefix) }&.last
+          next unless type
+
+          next { "type" => type, "url" => link.href } if type == "image"
+
+          { "type" => type, "url" => link.href, "mimeType" => link.type, "length" => link.length }.compact
+        end
       end
     end
   end

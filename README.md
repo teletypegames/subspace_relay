@@ -122,6 +122,7 @@ The default ones:
 | Namespace | Sets |
 |---|---|
 | Media RSS `http://search.yahoo.com/mrss/` | the thumbnail as an image, the description as a missing summary |
+| iTunes podcast `http://www.itunes.com/dtds/podcast-1.0.dtd` | the episode image as the first image, `extra.duration` in seconds, the summary as a missing summary |
 | YouTube `http://www.youtube.com/xml/schemas/2015` | `kind: video`, `extra.videoId`, `extra.channelId` |
 | WarpEngine `https://teletypegames.org/ns/warp-engine` | `we:kind` (`release`/`software`), `extra.software`, `version`, `channel`, `platforms` (also as tags) |
 | Pixelia `https://teletypegames.org/ns/pixelia` | `kind: artwork`, `extra.width`, `height`, `face`, and `data`: the link of type `application/vnd.ttg.pixelia+json` to the raw cells |

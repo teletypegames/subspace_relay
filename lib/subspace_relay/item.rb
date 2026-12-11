@@ -24,7 +24,8 @@ module SubspaceRelay
   # [authors]      names, an Array of String
   # [lang]         a language tag (+en+, +hu+) or +nil+ when unknown
   # [tags]         an Array of String
-  # [media]        an Array of Hash: <tt>{ "type" => "image", "url" => …, "width" => …, "height" => … }</tt>
+  # [media]        an Array of Hash: <tt>{ "type" => "image", "url" => …, "width" => …, "height" => … }</tt>;
+  #                 an audio or video enclosure is <tt>{ "type" => "audio", "url" => …, "mimeType" => …, "length" => … }</tt>
   # [license]      a licence name or URL, or +nil+
   # [extra]        a Hash of kind-specific fields with String keys
   Item = Data.define(

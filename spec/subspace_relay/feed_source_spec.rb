@@ -31,6 +31,17 @@ RSpec.describe SubspaceRelay::Sources::Feed do
                              "data" => "https://games.example/pixelia/art/42.json")
   end
 
+  it "reads the iTunes namespace and keeps the audio enclosure" do
+    http = FakeHttp.new("https://e/pod" => [ 200, fixture("podcast.rss") ])
+    item = source("https://e/pod", kind: "track").fetch({}, http: http).first.first
+    expect(item).to have_attributes(kind: "track", summary: "A tune made of square waves.")
+    expect(item.media).to eq([
+      { "type" => "image", "url" => "https://music.example/chip-tune.png" },
+      { "type" => "audio", "url" => "https://music.example/chip-tune.mp3", "mimeType" => "audio/mpeg", "length" => 1_365_272 }
+    ])
+    expect(item.extra).to eq("duration" => 85)
+  end
+
   it "sends the cursor's validators and reports no change on 304" do
     http = FakeHttp.new("https://e/rss" => [ 304, "", nil ])
     items, cursor = source("https://e/rss").fetch({ "etag" => "v1" }, http: http)
